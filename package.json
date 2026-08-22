@@ -102,5 +102,6 @@
   },
   "resolutions": {
     "webpack": "5.40.0"
-  }
+  },
+  "packageManager": "yarn@1.22.22"
 }

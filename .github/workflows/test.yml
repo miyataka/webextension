@@ -5,19 +5,21 @@ permissions:
 jobs:
   test:
     name: "Test on Node.js ${{ matrix.node-version }}"
-    runs-on: ubuntu-18.04
+    runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [12, 14, 16]
+        node-version: [22]
     steps:
       - name: checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: setup Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v7
         with:
           cache: "yarn"
           node-version: ${{ matrix.node-version }}
       - name: Install
-        run: yarn install
+        run: |
+          corepack enable
+          yarn install --frozen-lockfile
       - name: Test
         run: yarn test
