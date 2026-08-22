@@ -1,0 +1,6 @@
+name: "CodeQL config"
+
+# The demo intentionally contains well-known fake credentials so users can
+# verify that the extension reports secrets in browser network traffic.
+paths-ignore:
+  - demo/**
